@@ -1,0 +1,6 @@
+interface:
+  display_name: "ChatGPT Images"
+  short_description: "Bannere, reclame și poze de produs cu ChatGPT Images"
+  default_prompt: "Use $chatgpt-images to make a banner for my online shop."
+policy:
+  allow_implicit_invocation: true
