@@ -46,7 +46,10 @@ param([ValidateSet('codex', 'claude', 'both')][string]$Target = 'codex')
             Copy-Item -Path (Join-Path $src '*') -Destination $d -Recurse -Force
             Write-Host "Instalat in: $d" -ForegroundColor Green
         }
-        Write-Host 'Gata. Deschide un chat nou si scrie: $chatgpt-images Fa-mi un banner pentru magazin cu textul "Reduceri -30%"'
+        $ask = 'Fa-mi un banner pentru magazin cu textul "Reduceri -30%"'
+        Write-Host 'Gata. Deschide un chat nou si scrie:'
+        if ($Target -in 'claude', 'both') { Write-Host "  in Claude Code: /chatgpt-images $ask" }
+        if ($Target -in 'codex', 'both') { Write-Host ('  in Codex: $chatgpt-images ' + $ask) }
     } finally {
         if ($tmp -and (Test-Path -LiteralPath $tmp)) { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue }
     }

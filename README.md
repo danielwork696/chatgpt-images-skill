@@ -1,55 +1,58 @@
-# ChatGPT Images: skill pentru Codex și Claude Code
+# ChatGPT Images: skill pentru Claude Code și Codex
 
-Scrii ce imagine îți trebuie, iar skill-ul pregătește descrierea, o generează cu **ChatGPT Images**, verifică
-textul și o salvează la dimensiunea corectă: bannere, reclame Facebook/Instagram/TikTok, poze de produs,
-fundal transparent, thumbnail-uri YouTube, traducerea textului de pe un banner.
+Lucrezi în Claude Code la un site, un magazin sau o reclamă și ai nevoie de o poză? Scrii în chat ce vrei, iar
+skill-ul o face cu **ChatGPT Images** și o salvează direct în proiect, la mărimea corectă: bannere, reclame
+Facebook/Instagram/TikTok, poze de produs, fundal transparent, thumbnail-uri YouTube, traducerea textului de pe
+un banner.
 
-Merge cu **abonamentul ChatGPT Plus (20 $/lună)**, fără cheie API. [English below](#english).
+Folosește **abonamentul ChatGPT Plus (20 $/lună)**, fără cheie API. [English below](#english).
+
+**Cum lucrează:** Claude Code scrie descrierea → pornește Codex în fundal, pe același PC → ChatGPT Images face
+imaginea → Claude verifică textul, o salvează în proiect și lucrează mai departe. Tu nu deschizi nimic altceva.
 
 ## Ce îți trebuie
 
 - Windows 10 sau 11
 - [Aplicația ChatGPT / Codex](https://chatgpt.com/codex) instalată și conectată cu contul tău ChatGPT
 - Un abonament care include imagini în Codex, de exemplu Plus. Planul gratuit nu le include.
+- Claude Code: în terminal sau în tab-ul Code din aplicația Claude. În chat-ul obișnuit claude.ai nu merge.
+  Dacă lucrezi direct în Codex, nu ai nevoie de Claude.
+
+## Instalare în Claude Code
+
+Deschide PowerShell (Start → scrie „PowerShell”), lipește comanda și apasă Enter:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/danielwork696/chatgpt-images-skill/main/install.ps1))) -Target claude
+```
+
+Apoi **deschide un chat nou** în Claude Code și scrie normal:
+
+- `Fă-mi un banner 1920x640 pentru magazin cu textul "REDUCERI DE IARNĂ −30%" și butonul "Cumpără acum"`
+- `Pune o poză potrivită pe prima pagină a site-ului, cu loc liber în stânga pentru titlu`
+- `Pune produsul din img/ceas.jpg pe fundal alb, 1200x1200`
+- `Tradu textul de pe img/banner.jpg în rusă, restul lasă neschimbat`
+
+Ca să fii sigur că folosește skill-ul, începe mesajul cu `/chatgpt-images`. Dacă Claude cere voie să ruleze
+scriptul, aprobă. O imagine durează de obicei între 20 și 80 de secunde.
 
 ## Instalare în Codex
 
-### Varianta 1: cea mai simplă
-
-Deschide Codex, lipește mesajul de mai jos și aprobă descărcarea:
+Lipește în Codex mesajul de mai jos, aprobă descărcarea, apoi deschide un chat nou:
 
 ```text
 $skill-installer install https://github.com/danielwork696/chatgpt-images-skill/tree/main/skills/chatgpt-images
 ```
 
-### Varianta 2: din PowerShell
-
-Deschide PowerShell (Start → scrie „PowerShell”) și lipește:
+Sau din PowerShell:
 
 ```powershell
 irm https://raw.githubusercontent.com/danielwork696/chatgpt-images-skill/main/install.ps1 | iex
 ```
 
-### Varianta 3: manual
+În Codex începe mesajul cu `$chatgpt-images`, de exemplu: `$chatgpt-images Fă-mi un banner pentru magazin`.
 
-Descarcă [arhiva ZIP](https://github.com/danielwork696/chatgpt-images-skill/archive/refs/heads/main.zip) și copiază
-folderul `skills\chatgpt-images` în `C:\Users\<numele tău>\.agents\skills\`.
-
-După instalare **deschide un chat nou**. Dacă skill-ul nu apare, repornește aplicația. El este global: merge în
-orice proiect.
-
-## Cum îl folosești
-
-Începe mesajul cu `$chatgpt-images` și scrie ce vrei:
-
-- `$chatgpt-images Fă-mi un banner 1920x640 pentru magazin cu textul "REDUCERI DE IARNĂ −30%" și butonul "Cumpără acum"`
-- `$chatgpt-images Pune produsul din poza asta pe fundal alb, 1200x1200` (atașează poza)
-- `$chatgpt-images Tradu textul de pe bannerul acesta în rusă, restul lasă neschimbat`
-- `$chatgpt-images Fă o reclamă Instagram 1080x1350 pentru cafea, fără text`
-
-Când Codex cere voie să salveze imaginea în proiect, apasă Allow.
-
-### Ca să pornească singur (recomandat, o singură dată)
+### Ca să pornească singur în Codex (o singură dată)
 
 Codex are și un skill propriu, `imagegen`, pe care îl alege des dacă nu numești unul. Ca să-l folosească mereu pe
 acesta, lipește în Codex:
@@ -59,7 +62,15 @@ Adaugă la sfârșitul fișierului AGENTS.md din folderul meu .codex, fără să
 For every image request (create or edit), use the chatgpt-images skill, not imagegen.
 ```
 
-Apoi deschide un chat nou și scrie normal, de exemplu: `Fă-mi un banner pentru magazin`.
+## Instalare manuală
+
+Descarcă [arhiva ZIP](https://github.com/danielwork696/chatgpt-images-skill/archive/refs/heads/main.zip) și copiază
+folderul `skills\chatgpt-images` în:
+
+- Claude Code: `C:\Users\<numele tău>\.claude\skills\`
+- Codex: `C:\Users\<numele tău>\.agents\skills\`
+
+Skill-ul este global: merge în orice proiect. Dacă nu apare într-un chat nou, repornește aplicația.
 
 ## Bine de știut
 
@@ -71,43 +82,32 @@ Apoi deschide un chat nou și scrie normal, de exemplu: `Fă-mi un banner pentru
 
 ## Actualizare și ștergere
 
-- Actualizare: rulează din nou comanda PowerShell de la varianta 2. Versiunea veche se păstrează în
+- Actualizare: rulează din nou aceeași comandă PowerShell. Versiunea veche se păstrează în
   `%LOCALAPPDATA%\chatgpt-images\backup`.
-- Ștergere: șterge folderul `chatgpt-images` din `C:\Users\<numele tău>\.agents\skills\` sau, dacă ai folosit
-  varianta 1, din `C:\Users\<numele tău>\.codex\skills\`. Dacă ai adăugat linia în `AGENTS.md`, șterge-o și pe ea.
-
-## Pentru Claude Code
-
-Skill-ul merge și în Claude Code, pe un PC unde este instalat și conectat Codex. Descarcă arhiva ZIP, dezarhiveaz-o,
-deschide PowerShell în folderul ei și rulează:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -Target claude
-```
+- Ștergere: șterge folderul `chatgpt-images` din `.claude\skills\` (Claude Code), `.agents\skills\` sau
+  `.codex\skills\` (Codex), toate în `C:\Users\<numele tău>\`. Dacă ai adăugat linia în `AGENTS.md`, șterge-o și pe ea.
 
 ---
 
 ## English
 
-A skill that lets Codex (and Claude Code on Windows) make banners, ads, product photos, transparent cutouts and
-image edits with ChatGPT Images. It uses your ChatGPT subscription (Plus or another plan with image generation in
-Codex); no API key.
+Working in Claude Code on a site, shop or ad and need a picture? Ask in the chat: this skill makes it with ChatGPT
+Images through the Codex app on the same PC and saves it into your project. It uses your ChatGPT subscription (Plus
+or another plan with image generation in Codex); no API key. Windows, with the ChatGPT/Codex app installed and signed in.
 
-Install: paste this into Codex, then open a new chat.
+**Claude Code:** run this in PowerShell, then open a new chat and just ask (or start with `/chatgpt-images`).
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/danielwork696/chatgpt-images-skill/main/install.ps1))) -Target claude
+```
+
+**Codex:** paste this into Codex, open a new chat, then ask with `$chatgpt-images …`.
 
 ```text
 $skill-installer install https://github.com/danielwork696/chatgpt-images-skill/tree/main/skills/chatgpt-images
 ```
 
-Or in PowerShell:
-
-```powershell
-irm https://raw.githubusercontent.com/danielwork696/chatgpt-images-skill/main/install.ps1 | iex
-```
-
-Then ask: `$chatgpt-images Make a 1920x1080 hero image for my coffee shop, empty space on the left`.
-
-To have it start without the `$chatgpt-images` prefix, add this line to `~/.codex/AGENTS.md`:
+To have it start in Codex without the prefix, add this line to `~/.codex/AGENTS.md`:
 
 ```text
 For every image request (create or edit), use the chatgpt-images skill, not imagegen.
